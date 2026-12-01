@@ -447,3 +447,87 @@ body.loaded .orbit{opacity:1}
 .art-ai{order:1}
 .proj-foot{order:2}
 @media (min-width:760px){ .proj-role{max-width:calc(100% - 340px)} .art-ai{order:0} }
+
+/* =========================================================
+   Enhancements v2.2: word rotator, name sweep, button shine,
+   copy email, progress ring, toolkit hover
+   ========================================================= */
+/* hero rotating word */
+.rot{display:inline-block;position:relative;vertical-align:bottom;overflow:hidden;padding:0 .04em .08em;margin-bottom:-.08em;
+  transition:width .6s var(--ease)}
+.rot-w{display:inline-block;font-style:italic;white-space:nowrap;transition:transform .55s var(--ease),opacity .45s,filter .45s}
+.rot-w.out{transform:translateY(-70%);opacity:0;filter:blur(4px)}
+.rot-w.pre{transform:translateY(70%);opacity:0;filter:blur(4px);transition:none}
+
+/* light sweep across the gold name */
+.giant span{background-image:linear-gradient(100deg,transparent 42%,rgba(255,248,232,.95) 50%,transparent 58%),linear-gradient(180deg,#f3dfb6 0%,#d6b47c 45%,#8f6a33 100%);
+  background-size:300% 100%,100% 100%;background-repeat:no-repeat;background-position:110% 0,0 0}
+body.loaded .giant span{animation:nameSweep 7s cubic-bezier(.45,0,.2,1) calc(2.2s + var(--i)*70ms) infinite}
+@keyframes nameSweep{0%{background-position:110% 0,0 0}22%,100%{background-position:-10% 0,0 0}}
+
+/* button shine on hover */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .8s var(--ease)}
+.btn:hover::after{left:120%}
+.btn-gold::after{animation:btnShine 6s 3s ease-in-out infinite}
+@keyframes btnShine{0%,82%{left:-60%}100%{left:120%}}
+
+/* section label decode */
+.label span.scr{font-family:inherit;font-style:normal;font-weight:inherit;font-size:inherit;letter-spacing:inherit;color:inherit}
+
+/* contact: email + copy */
+.mail-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px;margin-top:34px}
+.mail-row .mail{margin-top:0}
+.copy{position:relative;height:42px;padding:0 18px;border-radius:99px;border:1px solid rgba(214,180,124,.45);background:rgba(214,180,124,.08);
+  color:var(--gold-l);font:600 13.5px/1 var(--sans,inherit);letter-spacing:.3px;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .4s var(--ease)}
+.copy:hover{background:var(--gold-l);color:#1a140c;border-color:var(--gold-l)}
+.copy.done{background:#2f6b45;border-color:#4fbf76;color:#eafff0}
+.copy-t{display:inline-block;transition:transform .4s var(--ease),opacity .3s}
+.copy.pop .copy-t{animation:copyPop .5s var(--ease)}
+@keyframes copyPop{40%{transform:scale(.86)}}
+
+/* back-to-top with scroll-progress ring (desktop) */
+.ring-top{display:none}
+@media (min-width:1024px){
+  .ring-top{display:grid;place-items:center;position:fixed;right:28px;bottom:28px;width:56px;height:56px;border-radius:50%;z-index:80;
+    background:rgba(18,15,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);
+    opacity:0;translate:0 16px;pointer-events:none;transition:opacity .5s,translate .5s var(--ease),scale .4s var(--ease)}
+  .ring-top.show{opacity:1;translate:0 0;pointer-events:auto}
+  .ring-top:hover{scale:1.08}
+  .ring-top svg{width:56px;height:56px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .ring-top .rt-bg{stroke:rgba(214,180,124,.18);stroke-width:2}
+  .ring-top .rt-fg{stroke:#d6b47c;stroke-width:2;stroke-dasharray:132;stroke-dashoffset:calc(132 - 132 * var(--p,0));transform:rotate(-90deg);transform-origin:center}
+  .ring-top path{stroke:#f3dfb6;stroke-width:1.8;transition:translate .4s var(--ease)}
+  .ring-top:hover path{translate:0 -2px}
+}
+
+/* toolkit: gold line draws in on hover */
+.tool-col{position:relative;overflow:hidden}
+.tool-col::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--gold-grad);transform:scaleX(0);transform-origin:0;transition:transform .7s var(--ease)}
+.tool-col:hover::before{transform:scaleX(1)}
+
+@media (prefers-reduced-motion:reduce){
+  .giant span{background-position:110% 0,0 0}
+  .btn::after{display:none}
+}
+
+/* 15+ projects panel (end of Work) */
+.more{position:relative;overflow:hidden;margin-top:40px;padding:30px 24px;border-radius:28px;
+  background:linear-gradient(160deg,#211a12 0%,#15120e 60%);border:1px solid rgba(214,180,124,.28);display:grid;gap:22px}
+.more::before{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(214,180,124,.22),transparent 65%);pointer-events:none}
+.more-num b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(84px,24vw,150px);line-height:.85;letter-spacing:-.04em;
+  background:linear-gradient(180deg,#f3dfb6,#d6b47c 50%,#8f6a33);-webkit-background-clip:text;background-clip:text;color:transparent}
+.more-num span{display:block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold-l)}
+.more-body{position:relative}
+.more h3{font-family:var(--serif);font-weight:350;font-size:clamp(26px,6.4vw,40px);line-height:1.12;letter-spacing:-.015em}
+.more h3 em{color:var(--gold-l);font-weight:300}
+.more p{margin-top:12px;color:rgba(245,239,230,.72);max-width:560px}
+.more-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px;padding:0;list-style:none}
+.more-tags li{padding:7px 13px;border-radius:99px;border:1px solid rgba(214,180,124,.35);color:#f3dfb6;font-size:13px;font-weight:600;
+  transition:background .3s,color .3s}
+.more-tags li:hover{background:var(--gold-l);color:#1a140c}
+@media (min-width:760px){
+  .more{grid-template-columns:auto 1fr;align-items:center;gap:48px;padding:48px 52px;margin-top:56px}
+}

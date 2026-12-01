@@ -219,6 +219,87 @@
     requestAnimationFrame(draw);
   }
 
+  /* ---------- Hero rotating word ---------- */
+  const rot = document.querySelector(".rot");
+  if (rot && !reduce) {
+    const words = rot.dataset.words.split("|"), w = rot.querySelector(".rot-w");
+    let k = 0;
+    const fit = () => { rot.style.width = w.offsetWidth + "px"; };
+    setTimeout(() => {
+      fit();
+      setInterval(() => {
+        if (document.hidden) return;
+        w.classList.add("out");
+        setTimeout(() => {
+          k = (k + 1) % words.length;
+          w.innerHTML = words[k];
+          w.classList.remove("out"); w.classList.add("pre");
+          fit();
+          void w.offsetWidth; // commit the "pre" position, then animate in
+          w.classList.remove("pre");
+        }, 420);
+      }, 2600);
+    }, 1800);
+    addEventListener("resize", fit);
+  }
+
+  /* ---------- Section labels decode in ---------- */
+  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+<>/";
+  const decode = (el) => {
+    const node = [...el.childNodes].reverse().find((n) => n.nodeType === 3 && n.textContent.trim());
+    if (!node || reduce) return;
+    const final = node.textContent, span = document.createElement("span");
+    span.className = "scr"; node.replaceWith(span);
+    const t0 = performance.now(), dur = 900;
+    const tick = (t) => {
+      const p = Math.min((t - t0) / dur, 1), done = Math.floor(p * final.length);
+      span.textContent = final.split("").map((c, i) => (i < done || c === " " ? c : glyphs[(Math.random() * glyphs.length) | 0])).join("");
+      if (p < 1) requestAnimationFrame(tick); else span.replaceWith(document.createTextNode(final));
+    };
+    requestAnimationFrame(tick);
+  };
+  const labIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { labIO.unobserve(e.target); setTimeout(() => decode(e.target), 150); }
+  }), { threshold: 0.6 });
+  document.querySelectorAll(".label").forEach((l) => labIO.observe(l));
+
+  /* ---------- Marquee reacts to scroll speed ---------- */
+  const marqAnims = [...document.querySelectorAll(".marquee-track")].flatMap((t) => t.getAnimations ? t.getAnimations() : []);
+  if (marqAnims.length && !reduce) {
+    let lastY = scrollY, boost = 0, decaying = false;
+    const decay = () => {
+      boost *= 0.92;
+      marqAnims.forEach((a) => (a.playbackRate = 1 + boost));
+      if (boost > 0.02) requestAnimationFrame(decay); else { boost = 0; marqAnims.forEach((a) => (a.playbackRate = 1)); decaying = false; }
+    };
+    addEventListener("scroll", () => {
+      const v = Math.abs(scrollY - lastY); lastY = scrollY;
+      boost = Math.min(Math.max(boost, v / 12), 5);
+      if (!decaying) { decaying = true; requestAnimationFrame(decay); }
+    }, { passive: true });
+  }
+
+  /* ---------- Back-to-top progress ring ---------- */
+  const ring = document.querySelector(".ring-top");
+  if (ring) {
+    const upRing = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      ring.style.setProperty("--p", h > 0 ? (scrollY / h).toFixed(3) : 0);
+      ring.classList.toggle("show", scrollY > innerHeight * 0.8);
+    };
+    addEventListener("scroll", () => requestAnimationFrame(upRing), { passive: true });
+    upRing();
+  }
+
+  /* ---------- Copy email ---------- */
+  document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    const t = b.querySelector(".copy-t"), txt = b.dataset.copy;
+    try { await navigator.clipboard.writeText(txt); }
+    catch { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+    b.classList.add("done", "pop"); t.textContent = "Copied ✓";
+    setTimeout(() => { b.classList.remove("done", "pop"); t.textContent = "Copy email"; }, 2200);
+  }));
+
   /* ---------- Clock + year ---------- */
   const clock = document.getElementById("clock");
   const upd = () => { clock.textContent = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }); };
