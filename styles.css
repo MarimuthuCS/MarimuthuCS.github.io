@@ -549,3 +549,7 @@ body.loaded .giant span{animation:nameSweep 7s cubic-bezier(.45,0,.2,1) calc(2.2
   .marquee-static span{font-size:15px;letter-spacing:.32em}
   .marquee-static i{font-size:9px}
 }
+
+/* stat numbers scale to their own card so "300,000+" never gets cut */
+.stat{container-type:inline-size}
+.stat b{font-size:clamp(26px,8vw,54px);font-size:min(54px,19.5cqi);white-space:nowrap;padding-right:.04em}
