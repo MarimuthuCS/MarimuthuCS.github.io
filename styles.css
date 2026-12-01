@@ -553,3 +553,7 @@ body.loaded .giant span{animation:nameSweep 7s cubic-bezier(.45,0,.2,1) calc(2.2
 /* stat numbers scale to their own card so "300,000+" never gets cut */
 .stat{container-type:inline-size}
 .stat b{font-size:clamp(26px,8vw,54px);font-size:min(54px,19.5cqi);white-space:nowrap;padding-right:.04em}
+/* stat cards: centred content so short numbers don't leave an empty right side */
+.stat{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 14px 22px}
+.stat::before{left:50%;translate:-50% 0;width:34px}
+.stat b{font-size:min(58px,20cqi)}
