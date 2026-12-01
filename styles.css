@@ -399,8 +399,11 @@ body.loaded .orbit{opacity:1}
 .marquee span{background:linear-gradient(180deg,#f3dfb6,#d6b47c 50%,#8f6a33);-webkit-background-clip:text;background-clip:text;color:transparent}
 .marquee i{color:var(--gold-l)}
 .marquee-track.rev{animation-direction:reverse;animation-duration:34s}
-.marquee-track.rev span{font-style:normal;font-weight:500;font-size:clamp(20px,4.6vw,34px);background:none;color:transparent;-webkit-text-stroke:1px rgba(245,239,230,.45)}
-.marquee-track.rev i{font-size:14px;opacity:.6}
+.marquee-track.rev{gap:34px}
+.marquee-track.rev span{font-family:var(--sans);font-style:normal;font-weight:600;font-size:clamp(13px,2.6vw,17px);letter-spacing:.32em;text-transform:uppercase;
+  line-height:1.6;background:linear-gradient(90deg,#c9a66b,#f3e2bf 50%,#c9a66b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:0;animation:sheen 7s ease-in-out infinite}
+.marquee-track.rev i{font-size:9px;opacity:.85;color:#d6b47c;text-shadow:0 0 10px rgba(214,180,124,.8)}
 .marquee:hover .marquee-track{animation-play-state:paused}
 
 /* scroll-lit statement (words light up as you scroll) */
@@ -530,4 +533,19 @@ body.loaded .giant span{animation:nameSweep 7s cubic-bezier(.45,0,.2,1) calc(2.2
 .more-tags li:hover{background:var(--gold-l);color:#1a140c}
 @media (min-width:760px){
   .more{grid-template-columns:auto 1fr;align-items:center;gap:48px;padding:48px 52px;margin-top:56px}
+}
+
+/* marquee v3: projects scroll (faster), services line stays still */
+.marquee{grid-template-columns:minmax(0,1fr)}
+.marquee-track{animation-duration:60s}
+.marquee-track span{padding:.04em .08em .16em;line-height:1.08}
+.marquee-static{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 9px;margin:0;padding:0 12px}
+.marquee-static span{font-family:var(--sans);font-style:normal;font-weight:600;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;line-height:1.6;
+  background:linear-gradient(90deg,#c9a66b,#f3e2bf 50%,#c9a66b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sheen 7s ease-in-out infinite}
+.marquee-static i{font-style:normal;font-size:8px;color:#d6b47c;text-shadow:0 0 10px rgba(214,180,124,.8)}
+@media (min-width:760px){
+  .marquee-static{gap:8px 30px}
+  .marquee-static span{font-size:15px;letter-spacing:.32em}
+  .marquee-static i{font-size:9px}
 }

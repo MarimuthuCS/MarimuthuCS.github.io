@@ -274,7 +274,7 @@
     };
     addEventListener("scroll", () => {
       const v = Math.abs(scrollY - lastY); lastY = scrollY;
-      boost = Math.min(Math.max(boost, v / 12), 5);
+      boost = Math.min(Math.max(boost, v / 40), 0.6);
       if (!decaying) { decaying = true; requestAnimationFrame(decay); }
     }, { passive: true });
   }
