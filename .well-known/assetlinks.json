@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.marimuthucs.twa",
+        "sha256_cert_fingerprints": ["A3:0F:E2:3D:BF:FE:F8:B6:F1:BF:1E:06:08:83:32:E9:33:F6:61:BE:67:D0:70:AF:85:F8:18:E5:1E:C2:47:28"]
+      }
+    }]

@@ -1,0 +1,2 @@
+# Publish .well-known (Android app link file for the Apple Saloon app)
+include: [".well-known"]
